@@ -1,0 +1,18 @@
+@import "tailwindcss";
+
+@theme {
+  --color-dark-bg: #121212;
+  --color-white-text: #ffffff;
+  
+  --color-orange-brand: #CC5500;
+  
+  --color-gray-card: #1a1a1a;
+  --color-gray-button: #222222;
+  --color-gray-border: #333333;
+  --color-gray-text: #9ca3af;
+}
+
+body {
+  background-color: var(--color-dark-bg);
+  color: var(--color-white-text);
+}
