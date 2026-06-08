@@ -16,6 +16,8 @@ from dotenv import load_dotenv
 from motor.motor_asyncio import AsyncIOMotorClient
 from passlib.context import CryptContext
 from jose import jwt, JWTError
+from bson import ObjectId
+from bson.errors import InvalidId
 
 load_dotenv()
 
@@ -223,3 +225,14 @@ def properties():
 @app.get("/api/user/me")
 async def get_me(user: dict = Depends(get_current_user)):
     return {"email": user["email"], "tokens": user["tokens"]}
+
+@app.delete("/api/history/{item_id}")
+async def delete_history_item(item_id: str, user: dict = Depends(get_current_user)):
+    if not ObjectId.is_valid(item_id):
+        raise HTTPException(400, detail="invalid_id")
+        
+    res = await db.history.delete_one({"_id": ObjectId(item_id), "user_email": user["email"]})
+    if res.deleted_count == 0:
+        raise HTTPException(404, detail="not_found")
+        
+    return {"status": "success", "msg_key": "item_deleted"}

@@ -74,7 +74,10 @@ const resources = {
         title: "Valuation History",
         back: "Back",
         empty: "Your history is empty. Make your first valuation!",
-        loading: "Loading database..."
+        loading: "Loading database...",
+        confirmDelete: "Are you sure you want to delete this valuation?",
+        deleteError: "Failed to delete record",
+        item_deleted: "Record successfully deleted!"
       },
       mapPage: {
         title: "Property Map",
@@ -171,7 +174,10 @@ const resources = {
         title: "Історія оцінок",
         back: "Назад",
         empty: "Ваша історія порожня. Зробіть першу оцінку!",
-        loading: "Завантаження бази..."
+        loading: "Завантаження бази...",
+        confirmDelete: "Ви впевнені, що хочете видалити цей запис?",
+        deleteError: "Не вдалося видалити запис",
+        item_deleted: "Запис успішно видалено!"
       },
       mapPage: {
         title: "Карта об'єктів",
